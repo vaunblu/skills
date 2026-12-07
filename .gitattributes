@@ -1,0 +1,5 @@
+* text=auto
+*.png binary
+*.ttf binary
+*.wasm binary
+skills/code-image/scripts/render.mjs linguist-generated

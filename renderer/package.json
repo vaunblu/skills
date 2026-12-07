@@ -1,0 +1,14 @@
+{
+  "name": "code-image-renderer-src",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@resvg/resvg-wasm": "2.6.2",
+    "esbuild": "0.28.2",
+    "satori": "0.64.3",
+    "shiki": "4.6.1"
+  }
+}

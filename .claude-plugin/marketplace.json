@@ -1,0 +1,11 @@
+{
+  "name": "vaunblu",
+  "owner": { "name": "vaunblu", "url": "https://x.com/vaunblu" },
+  "plugins": [
+    {
+      "name": "vaun",
+      "source": "./",
+      "description": "Skills for design engineers who share their work: code images for X, and more."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "vaun",
+  "description": "Skills for design engineers who share their work: code images for X, and more.",
+  "version": "0.2.0",
+  "author": { "name": "vaunblu", "url": "https://x.com/vaunblu" },
+  "homepage": "https://lab.vaunb.lu",
+  "repository": "https://github.com/vaunblu/skills",
+  "license": "MIT",
+  "keywords": ["design-engineering", "x", "twitter", "code-image", "ui"]
+}

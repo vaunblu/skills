@@ -1,56 +1,50 @@
 # Skills
 
-Agent skills for design engineering. Work with Claude Code, Codex, Cursor and any agent that reads skills.
+[![skills.sh](https://skills.sh/b/vaunblu/skills)](https://skills.sh/vaunblu/skills)
+
+Skills for design engineers who share their work. Made with what I learned posting 100 hours of motion and UI work on X.
+
+## Install
 
 ```bash
 npx skills add vaunblu/skills
 ```
 
+Or, in Claude Code, as a plugin:
+
+```
+/plugin marketplace add vaunblu/skills
+/plugin install vaun@vaunblu
+```
+
+Works with Claude Code, Codex, Cursor, OpenCode and any agent that reads skills.
+
 ## code-image
 
-![A code snippet pasted into a post next to the same snippet as a clean code card](assets/code-image/before-after.png)
+![A code snippet pasted into a post next to the same snippet as a code-image card](assets/code-image/before-after.png)
 
-Turns any code snippet into a clean image sized for the X timeline, with alt text written for you.
+X can't format code. This skill turns any snippet into a clean image sized for the timeline, with alt text written for you.
 
 ```bash
 npx skills add vaunblu/skills --skill code-image
 ```
 
-### Use it
-
 Ask your agent:
 
-> Make a code image of the spring function in src/disc.ts for my post
+> Make a code image of the spring in src/disc.ts for my reply
 
-It trims the snippet to the part that matters, renders the PNG and gives you alt text to paste into X's image description.
+It reads the real source, trims to the lines that teach the idea, keeps the numbers, removes secrets, renders the PNG and writes the alt text. It also tells you where the image goes in the thread.
 
-### What you get
+**Mark the line that matters,** or **show a bug and its fix as a diff:**
 
-- One fixed light style: JetBrains Mono, ligatures off, muted syntax colors, filename and an optional link in the header.
-- 2x resolution, cropped to the card.
-- Any language Shiki supports.
-- A warning when lines run past 90 characters, so text stays big on the timeline.
+![A diff card: the page scaled from its top center, removed, and from the toggle, added](assets/code-image/example-diff.png)
 
-![Example code card](assets/code-image/example.png)
+Nothing to install beyond Node 18. The renderer is one bundled file with its fonts. It needs no browser, no npm packages and no network, so it works in sandboxed agents. [Read the skill](skills/code-image/SKILL.md).
 
-### Run it yourself
+## Contributing
 
-```bash
-node .claude/skills/code-image/scripts/render.mjs sheet.tsx sheet.png --link example.com/sheet
-```
-
-| Flag | |
-|---|---|
-| `--title` | Header filename (defaults to the file's name) |
-| `--link` | Text on the right of the header |
-| `--lang` | Language when the extension doesn't say it |
-
-Pass `-` to read from stdin.
-
-Needs Node 18+. The first run installs two packages (Shiki, Playwright Core) next to the script and uses your Chrome or Edge. With neither installed, it downloads a headless Chromium once. Set `CHROME=/path/to/chrome` to pick a browser.
-
-JetBrains Mono is bundled under the SIL Open Font License.
+`skills/code-image/scripts/render.mjs` is built. Edit `renderer/src`, then run `npm install && npm run build` in `renderer/`.
 
 ## License
 
-MIT
+MIT. JetBrains Mono is bundled under the SIL Open Font License.
