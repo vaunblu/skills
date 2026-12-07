@@ -6,5 +6,6 @@
   "homepage": "https://lab.vaunb.lu",
   "repository": "https://github.com/vaunblu/skills",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": ["design-engineering", "x", "twitter", "code-image", "ui"]
 }
