@@ -1,0 +1,9 @@
+{
+  "name": "code-image-renderer",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "playwright-core": "1.65.2",
+    "shiki": "4.6.1"
+  }
+}
