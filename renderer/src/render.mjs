@@ -111,7 +111,7 @@ async function render(src, out) {
   if (lines.length > 30) warn(`${basename(src)}: ${lines.length} lines. Past about 25 the image gets tall and small in the timeline.`)
 
   const gutter = opts.diff ? 2 * CHAR : 0
-  const codeW = Math.ceil(Math.max(cols, MIN_COLS) * CHAR) + gutter
+  const codeW = Math.ceil(Math.max(cols, MIN_COLS) * CHAR + gutter) // whole pixels: resvg ignores fitTo for a fractional width
   const headW = Math.ceil(([...title].length + [...link].length) * HEAD * 0.6 + 48)
   const cardW = Math.max(codeW, headW) + PAD_X * 2 + 2
   const header = title || link
